@@ -55,7 +55,21 @@ th{font-size:12px;color:var(--mu);font-weight:600}
 .cc b{color:var(--pe2)}
 :root{--c1:#38bdf8;--c2:#f59e0b}
 .leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mu);margin:2px 0 10px}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:11px;height:11px;border-radius:3px;display:inline-block}.leg i.ho{border-radius:50%;border:2px solid var(--gr);background:transparent}
-.db{display:grid;gap:14px;padding:6px 0}.dr{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;align-items:center;gap:10px;font-size:14px}.dtr{position:relative;height:22px}.dtr .ln{position:absolute;top:10px;height:2px;background:var(--gr)}.dtr .o,.dtr .r{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;margin-left:-8px}.dtr .o{border:2px solid var(--gr);background:var(--card)}.dr .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mu)}
+.db{display:grid;gap:4px;padding:4px 0}
+.dr{display:grid;grid-template-columns:104px minmax(0,1fr) 128px;align-items:center;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.dr:last-of-type{border-bottom:0}.dr>span:first-child{font-weight:600}
+.dtr{position:relative;height:36px}
+.dtr .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--ln)}
+.dtr .bar{position:absolute;top:13px;height:10px;border-radius:5px}
+.dtr .bar.bad{background:linear-gradient(90deg,rgba(248,113,113,.85),rgba(248,113,113,.35))}
+.dtr .bar.ok{background:linear-gradient(90deg,rgba(52,211,153,.35),rgba(52,211,153,.85))}
+.dtr .o{position:absolute;top:5px;width:3px;height:26px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.dtr .r{position:absolute;top:9px;width:18px;height:18px;border-radius:50%;margin-left:-9px;border:3px solid var(--card);box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.dr .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mu);line-height:1.3}
+.dr .v b{font-size:17px}.dr .v .gp{display:block;font-size:12px;font-weight:600}
+.dax{display:grid;grid-template-columns:104px minmax(0,1fr) 128px;gap:12px;font-size:12px;color:var(--mu)}
+.dax .tk{position:relative;height:16px}.dax .tk span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.leg i.mt{width:3px;height:14px;border-radius:2px;background:var(--ink)}
 .dl{list-style:none;margin:0;padding:0}.dl li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}.dl li span:first-child{flex:1}.dl b{white-space:nowrap;font-variant-numeric:tabular-nums}.dl small{color:var(--mu);white-space:nowrap}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.ref{color:var(--ref)}
 h2{letter-spacing:.01em}.sec{margin-top:28px}.sec>h2{font-size:20px}
@@ -75,8 +89,8 @@ footer{color:var(--mu);font-size:12.5px;margin-top:24px;max-width:110ch}
 <div class="scroll"><table class="mx"><thead><tr><th>Contrato</th><th>Receita<br><span data-mes="low">mês</span></th><th>Receita<br>ano</th><th>Abast.<br><span data-mes="low">mês</span></th><th>Abast.<br>ano</th></tr></thead><tbody id="mx"></tbody></table></div></div>
 <div class="card"><h2>Desvio % vs orçado: mês</h2><div class="leg"><span><i style="background:var(--c1)"></i>Receita (escopo)</span><span><i style="background:var(--gr)"></i>Receita (referência)</span><span><i style="background:var(--c2)"></i>Abastecimento</span></div><div class="cv"><canvas id="d1" aria-label="Desvio percentual de receita e abastecimento por contrato no mês"></canvas></div></div>
 <div class="card"><h2>Desvio % vs orçado: acumulado no ano</h2><div class="leg"><span><i style="background:var(--c1)"></i>Receita (escopo)</span><span><i style="background:var(--gr)"></i>Receita (referência)</span><span><i style="background:var(--c2)"></i>Abastecimento</span></div><div class="cv"><canvas id="d2" aria-label="Desvio percentual de receita e abastecimento por contrato no ano"></canvas></div></div>
-<div class="card"><h2>Km/l realizado x orçado: mês</h2><div class="leg"><span><i style="background:var(--ok)"></i>realizado (vermelho = abaixo do orçado)</span><span><i class="ho"></i>orçado</span></div><div class="db" id="k1"></div></div>
-<div class="card"><h2>Km/l realizado x orçado: acumulado</h2><div class="leg"><span><i style="background:var(--ok)"></i>realizado (vermelho = abaixo do orçado)</span><span><i class="ho"></i>orçado</span></div><div class="db" id="k2"></div></div>
+<div class="card"><h2>Km/l realizado x orçado: mês</h2><div class="leg"><span><i style="background:var(--bad);border-radius:50%"></i>realizado abaixo do orçado</span><span><i style="background:var(--ok);border-radius:50%"></i>realizado no orçado ou acima</span><span><i class="mt"></i>orçado (meta)</span></div><div class="db" id="k1"></div></div>
+<div class="card"><h2>Km/l realizado x orçado: acumulado</h2><div class="leg"><span><i style="background:var(--bad);border-radius:50%"></i>realizado abaixo do orçado</span><span><i style="background:var(--ok);border-radius:50%"></i>realizado no orçado ou acima</span><span><i class="mt"></i>orçado (meta)</span></div><div class="db" id="k2"></div></div>
 <div class="card"><h2>Maiores desvios negativos</h2><p class="s">R$ mil · receita do escopo e abastecimento, mês e ano</p><ul class="dl" id="dn"></ul></div>
 <div class="card"><h2>Melhores resultados</h2><p class="s">R$ mil · receita do escopo e abastecimento, mês e ano</p><ul class="dl" id="dp"></ul></div>
 </div>
@@ -159,8 +173,9 @@ document.getElementById('ac').innerHTML=A.map(r=>{const [m,c,ind,j,lk,ac,rp,pz,s
 const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
 const col=v=>{probe.style.color='var('+v+')';return getComputedStyle(probe).color};
 /* Km/l realizado x orçado */
-const dumb=(id,p)=>{const rs=C.map(c=>c[p]);const lo=Math.min(...rs.flatMap(r=>[r.kr,r.ko]))-.15,hi=Math.max(...rs.flatMap(r=>[r.kr,r.ko]))+.15;const x=v=>((v-lo)/(hi-lo)*100).toFixed(2);
-document.getElementById(id).innerHTML=C.map(c=>{const r=c[p],good=r.kr>=r.ko,a=Math.min(r.kr,r.ko),b=Math.max(r.kr,r.ko);return `<div class="dr"><span>${esc(c.n)}</span><div class="dtr" role="img" aria-label="${esc(c.n)}: realizado ${D2.format(r.kr)}, orçado ${D2.format(r.ko)}"><div class="ln" style="left:${x(a)}%;width:${(x(b)-x(a)).toFixed(2)}%"></div><div class="o" style="left:${x(r.ko)}%"></div><div class="r" style="left:${x(r.kr)}%;background:var(--${good?'ok':'bad'})"></div></div><span class="v"><b style="color:var(--ink)">${D2.format(r.kr)}</b> / ${D2.format(r.ko)}</span></div>`}).join('')};
+const dumb=(id,p)=>{const rs=C.map(c=>c[p]);const vs=rs.flatMap(r=>[r.kr,r.ko]);const st=.25;const lo=Math.floor((Math.min(...vs)-.05)/st)*st,hi=Math.ceil((Math.max(...vs)+.05)/st)*st;const x=v=>((v-lo)/(hi-lo)*100).toFixed(2);const tks=[];for(let t=lo;t<=hi+1e-9;t+=st)tks.push(Math.round(t*100)/100);
+const grid=tks.map(t=>`<i class="gl" style="left:${x(t)}%"></i>`).join('');
+document.getElementById(id).innerHTML=C.map(c=>{const r=c[p],good=r.kr>=r.ko,a=Math.min(r.kr,r.ko),b=Math.max(r.kr,r.ko),g=r.kr-r.ko,gp=g/r.ko;const sg=v=>(v>0?'+':v<0?'−':'')+D2.format(Math.abs(v));return `<div class="dr"><span>${esc(c.n)}</span><div class="dtr" role="img" aria-label="${esc(c.n)}: realizado ${D2.format(r.kr)}, orçado ${D2.format(r.ko)}">${grid}<div class="bar ${good?'ok':'bad'}" style="left:${x(a)}%;width:${(x(b)-x(a)).toFixed(2)}%"></div><div class="o" style="left:${x(r.ko)}%" title="Orçado ${D2.format(r.ko)}"></div><div class="r" style="left:${x(r.kr)}%;background:var(--${good?'ok':'bad'})" title="Realizado ${D2.format(r.kr)}"></div></div><span class="v"><b style="color:var(--ink)">${D2.format(r.kr)}</b> / ${D2.format(r.ko)}<span class="gp ${good?'ok':'bad'}">${sg(g)} km/l (${pc(gp)})</span></span></div>`}).join('')+`<div class="dax"><span></span><div class="tk">${tks.map(t=>`<span style="left:${x(t)}%">${D2.format(t)}</span>`).join('')}</div><span></span></div>`};
 dumb('k1','mes');dumb('k2','acum');
 /* Destaques */
 {const it=[];C.forEach(c=>['mes','acum'].forEach(p=>{const r=c[p],per=p==='mes'?MC.toLowerCase():'ano';if(c.esc)it.push([c.n+' · Receita · '+per,r.rr-r.ro,r.rp]);it.push([c.n+' · Abastecimento · '+per,r.ar-r.ao,r.ap])}));it.sort((a,b)=>a[1]-b[1]);
