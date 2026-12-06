@@ -71,6 +71,7 @@ th{font-size:12px;color:var(--mu);font-weight:600}
 .dax{margin-top:6px}.dax .tk{position:relative;height:18px}.dax .tk span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
 .leg i.mt{width:3px;height:14px;border-radius:2px;background:var(--ink)}
 .dl{list-style:none;margin:0;padding:0}.dl li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}.dl li span:first-child{flex:1}.dl b{white-space:nowrap;font-variant-numeric:tabular-nums}.dl small{color:var(--mu);white-space:nowrap}
+.arq{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px;font-size:14px;color:var(--mu)}.arq .ab{display:inline-flex;align-items:center;gap:10px}.arq b{color:var(--ink);font-weight:600;padding:6px 12px;border:1px solid var(--ln);border-radius:8px;background:rgba(255,255,255,.05)}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.ref{color:var(--ref)}
 h2{letter-spacing:.01em}.sec{margin-top:28px}.sec>h2{font-size:20px}
 footer{color:var(--mu);font-size:12.5px;margin-top:24px;max-width:110ch}
@@ -81,6 +82,7 @@ footer{color:var(--mu);font-size:12.5px;margin-top:24px;max-width:110ch}
 <h1>Acompanhamento Mensal de Resultados | Contratos — <span data-mes="ref">—</span></h1>
 <p class="l"><b>Diesel fecha o ano R$ 1,2 mi acima do orçado, concentrado na Cofco - Ita.</b> Receita de Colombo e Cerradão ficou 27% abaixo do orçado em outubro, mas no ano está praticamente no orçado.</p>
 <div class="sem" id="sem" aria-label="Resumo de status"></div>
+<div class="arq"><span class="ab">Arquivo do mês <b id="arqn"></b></span><span>Última alteração do arquivo: <span id="arqd"></span></span><span>Página atualizada em: <span id="pgd"></span></span></div>
 </div></header>
 <main><div class="wrap">
 <div class="kp" id="kp"></div>
@@ -109,6 +111,8 @@ footer{color:var(--mu);font-size:12.5px;margin-top:24px;max-width:110ch}
 {
 /* Mês de referência: trocar só aqui a cada fechamento */
 const MES='outubro/2026';
+const ARQ='Balancetes_Contratos_Out26',ARQ_DT='06/12/2026 11:45',PG_DT='06/12/2026';
+{const t=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};t('arqn',ARQ);t('arqd',ARQ_DT);t('pgd',PG_DT);}
 const ML=MES.split('/')[0],MC=ML.charAt(0).toUpperCase()+ML.slice(1);
 document.querySelectorAll('[data-mes]').forEach(e=>{const k=e.dataset.mes;e.textContent=k==='ref'?MC+'/'+MES.split('/')[1]:k==='Cap'?MC:ML});
 const K=[["Receita · Colombo + Cerradão · "+ML,3934,5409,-.2727,-.1852],["Receita · Colombo + Cerradão · ano",52835,53308,-.0089,.0805],["Abastecimento · 4 contratos · "+ML,-2672,-2450,-.0906,-.1232],["Abastecimento · 4 contratos · ano",-24564,-23334,-.0527,-.0496]];
