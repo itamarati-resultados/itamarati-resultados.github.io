@@ -97,7 +97,7 @@ footer{color:var(--mu);font-size:12.5px;margin-top:24px;max-width:110ch}
 <div class="card"><h2>Maiores desvios negativos</h2><p class="s">R$ mil · receita do escopo e abastecimento, mês e ano</p><ul class="dl" id="dn"></ul></div>
 <div class="card"><h2>Melhores resultados</h2><p class="s">R$ mil · receita do escopo e abastecimento, mês e ano</p><ul class="dl" id="dp"></ul></div>
 <div class="card"><h2>Frota: orçado x realizado</h2><div class="leg"><span><i style="background:var(--c1)"></i>operacional</span><span><i style="background:var(--c2)"></i>reserva</span><span style="color:var(--mu)">barra de cima = orçado (apagada) · barra de baixo = realizado</span></div>
-<h4 style="margin:6px 0 2px;font-size:14px;color:var(--mu)">Média do mês (<span data-mes="low">mês</span>)</h4><div style="position:relative;height:230px"><canvas id="fr1" role="img" aria-label="Frota operacional e reserva, orçado e realizado, por contrato no mês"></canvas></div>
+<h4 style="margin:6px 0 2px;font-size:14px;color:var(--mu)">Média do ano</h4><div style="position:relative;height:230px"><canvas id="fr1" role="img" aria-label="Frota operacional e reserva, orçado e realizado, por contrato no ano"></canvas></div>
 <p class="s" style="margin-top:8px">Veículos, conforme o balancete (linhas Frota Operacional e Frota Reserva). Ao lado de cada barra: total e diferença da reserva contra o orçado.</p></div>
 </div>
 <section class="sec"><h2>Maior perda por contrato</h2><p class="s">Todas as linhas do balancete, independente do responsável da rubrica. Desvio do acumulado do ano (real − orçado, R$ mil). Pessoal soma −7.405 nos 4 contratos, mais que todo o desvio do Resultado Operacional (−5.805).</p>
@@ -209,11 +209,11 @@ new Chart(document.getElementById(id),{type:'bar',data:{labels:lb,datasets:[
 {label:'Orçado · reserva',data:d.map(r=>r[3]),backgroundColor:fade(B),stack:'o',borderRadius:2},
 {label:'Realizado · operacional',data:d.map(r=>r[0]),backgroundColor:A,stack:'r',borderRadius:2},
 {label:'Realizado · reserva',data:d.map(r=>r[1]),backgroundColor:B,stack:'r',borderRadius:2}]},
-options:{indexAxis:'y',layout:{padding:{right:96}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.raw+' veículos'}}},scales:{x:{stacked:true,beginAtZero:true},y:{stacked:true}}},
+options:{indexAxis:'y',layout:{padding:{right:170}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.raw+' veículos'}}},scales:{x:{stacked:true,beginAtZero:true},y:{stacked:true}}},
 plugins:[{id:'fl',afterDatasetsDraw(ch){const g=ch.ctx;g.save();g.font='12px Inter, sans-serif';g.textBaseline='middle';g.textAlign='left';
 const o=ch.getDatasetMeta(1).data,r=ch.getDatasetMeta(3).data;
 d.forEach((v,j)=>{g.fillStyle=col('--mu');g.fillText('orç '+(v[2]+v[3])+' ('+v[2]+' + '+v[3]+')',o[j].x+4,o[j].y);const df=v[1]-v[3];const t=(v[0]+v[1])+' ('+v[0]+' + '+v[1]+')';g.fillStyle=col('--ink');g.fillText(t,r[j].x+4,r[j].y);const w=g.measureText(t+' ').width;g.fillStyle=df>0?col('--bad'):df<0?col('--ok'):col('--mu');g.fillText('res. '+(df>0?'+':df<0?'−':'')+Math.abs(df),r[j].x+4+w,r[j].y)});g.restore()}}]})};
-try{fro('fr1','mes')}catch(e){console.error(e)}
+try{fro('fr1','acum')}catch(e){console.error(e)}
 };
 if(window.Chart)go();else window.addEventListener('load',go);
 }
