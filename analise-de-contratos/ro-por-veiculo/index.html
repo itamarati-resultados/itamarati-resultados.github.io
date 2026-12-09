@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acompanhamento Mensal de Resultados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: executive operations dashboard, direct, finding first.
+   IDEA: the monthly results board shown at the management meeting.
+   PICTURE: status matrix plus budget-vs-actual charts per contract.
+   COLOUR and TYPE: deep petrol band, white cards, red over budget, green on budget, amber in tolerance; Inter.
+   LAYOUT: band with finding and period switch, KPI row, status matrix + main chart, effects and Km/l, priorities, actions. */
+:root{color-scheme:dark;--bg:#0b1220;--card:#121b2e;--card2:#16213a;--ink:#e8eef7;--mu:#9aa8bd;--ln:#22304a;--pe:#0f2c44;--pe2:#38bdf8;--ok:#34d399;--okb:rgba(52,211,153,.14);--bad:#f87171;--badb:rgba(248,113,113,.15);--warn:#fbbf24;--warnb:rgba(251,191,36,.15);--ref:#94a3b8;--refb:rgba(148,163,184,.14);--gr:#3b4a66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#13294a 0%,transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{background:linear-gradient(135deg,#0f2c44 0%,#0b1a30 70%);border-bottom:1px solid var(--ln);color:var(--ink);padding:clamp(22px,3.5vw,40px) max(4vw,16px) 64px}
+.wrap{max-width:1240px;margin:0 auto}
+.top .m{opacity:.8;font-size:14px;margin:0}
+h1{font-weight:800;font-size:clamp(26px,3.8vw,40px);line-height:1.1;margin:8px 0 10px;text-wrap:balance;max-width:none}
+.top p.l{margin:0;max-width:70ch;opacity:.92;font-size:16px}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid var(--ln);border-radius:99px;padding:4px;margin-top:18px}
+.seg button{font:inherit;font-weight:600;min-height:40px;padding:0 18px;border:0;border-radius:99px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pe2);color:#06223a}
+.seg button:focus-visible,.tg:focus-visible{outline:3px solid #9fe0ee;outline-offset:2px}
+main{padding:0 max(4vw,16px) 40px;margin-top:-44px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--ln);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.kp .l{font-size:13px;color:var(--mu);font-weight:500}
+.kp .v{font-weight:800;font-size:clamp(26px,3vw,32px);margin:4px 0 2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kp .o{font-size:13px;color:var(--mu);white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--okb);color:var(--ok)}.p-warn{background:var(--warnb);color:var(--warn)}.p-bad{background:var(--badb);color:var(--bad)}.p-ref{background:var(--refb);color:var(--ref)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px;margin-top:14px}
+h2{font-size:17px;font-weight:700;margin:0 0 4px}
+.s{color:var(--mu);font-size:13px;margin:0 0 12px}
+.cv{position:relative;height:290px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mu);font-weight:600}
+.mx td{text-align:center;vertical-align:middle}.mx td:first-child,.mx th:first-child{text-align:left;font-weight:600}
+.mx th{text-align:center}
+.scroll{overflow-x:auto}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:14px}
+.pt{display:grid;grid-template-columns:34px 1fr;gap:12px}
+.nb{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.pt b{display:block;margin-bottom:4px}
+.pt .d{font-size:14px}.pt .q{font-size:14px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--refb)}
+.sem{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.sem span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;border:1px solid var(--ln);background:rgba(255,255,255,.04);font-size:14px;font-weight:600}.sem i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.kp .card{position:relative}.kp .dot{position:absolute;top:18px;right:18px;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.04)}
+.an{display:grid;gap:16px;margin-top:14px}.an .hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}.an h3{margin:0;font-size:19px}
+.an .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.nt td,.nt th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.nt td:first-child,.nt th:first-child{text-align:left;white-space:normal}
+.nt tr.t td{font-weight:700;border-top:1px solid var(--mu)}
+.cc{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);line-height:1.55}
+.cc b{color:var(--pe2)}
+:root{--c1:#38bdf8;--c2:#f59e0b}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mu);margin:2px 0 10px}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:11px;height:11px;border-radius:3px;display:inline-block}.leg i.ho{border-radius:50%;border:2px solid var(--gr);background:transparent}
+.db{display:grid;gap:4px;padding:4px 0}
+.dr{display:grid;grid-template-columns:104px minmax(0,1fr) 128px;align-items:center;gap:12px;font-size:14px;padding:8px 0}
+.dr:last-of-type{border-bottom:0}.dr>span:first-child{font-weight:600}
+.dtr{position:relative;height:36px}
+.dtr .gl{position:absolute;top:-9px;bottom:-9px;width:1px;background:#3a475e}
+.dtr .bar{position:absolute;top:17px;height:2px;background:var(--mu)}
+
+
+.dtr .o{position:absolute;top:11px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--mu);background:var(--card)}
+.dtr .r{position:absolute;top:9px;width:18px;height:18px;border-radius:50%;margin-left:-9px}
+.dr .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mu);line-height:1.3}
+.dr .v b{font-size:17px}.dr .v .gp{display:block;font-size:12px;font-weight:600}
+.dax{display:grid;grid-template-columns:104px minmax(0,1fr) 128px;gap:12px;font-size:12px;color:var(--mu)}
+.dax{margin-top:6px}.dax .tk{position:relative;height:18px}.dax .tk span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.leg i.mt{width:3px;height:14px;border-radius:2px;background:var(--ink)}
+.dl{list-style:none;margin:0;padding:0}.dl li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}.dl li span:first-child{flex:1}.dl b{white-space:nowrap;font-variant-numeric:tabular-nums}.dl small{color:var(--mu);white-space:nowrap}
+.arq{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px;font-size:14px;color:var(--mu)}.arq .ab{display:inline-flex;align-items:center;gap:10px}.arq b{color:var(--ink);font-weight:600;padding:6px 12px;border:1px solid var(--ln);border-radius:8px;background:rgba(255,255,255,.05)}
+.pl td,.pl th{white-space:normal}.pl td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.pls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px;margin-top:14px}.pls .hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px}.pls h3{margin:0;font-size:18px}.pls .cv2{position:relative;height:230px}.pls .ft{font-size:14px;line-height:1.55;margin-top:8px}.pls .ft p{margin:0 0 6px}
+.dt{margin-top:12px;border-top:1px solid var(--ln);padding-top:10px}.dt summary{cursor:pointer;color:var(--pe2);font-weight:600;font-size:14px}.dt[open] summary{margin-bottom:10px}
+.pls{align-items:start}.pcd>summary{list-style:none;cursor:pointer}.pcd>summary::-webkit-details-marker{display:none}.pcd>summary .hd{margin-bottom:6px}.pcd .sm{font-size:14px;color:var(--mu)}.pcd .op{margin-left:auto;color:var(--pe2);font-size:14px;font-weight:600}.pcd .op::after{content:"Abrir ▾"}.pcd[open] .op::after{content:"Fechar ▴"}.pcd[open]>summary{margin-bottom:8px}.pcd:hover{border-color:#2f4466}
+.tgl{font:inherit;font-weight:600;font-size:14px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--ln);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer}.tgl:hover{border-color:var(--pe2)}
+.kc{position:relative}.kc>summary{list-style:none;cursor:pointer}.kc>summary::-webkit-details-marker{display:none}.kc .ka{margin-top:10px;color:var(--pe2);font-size:14px;font-weight:600}.kc .ka::after{content:"Ver detalhe ▾"}.kc[open] .ka::after{content:"Fechar ▴"}.kc .kd{margin-top:10px;overflow-x:auto}.kc .kd table{font-size:13px}.kc:hover{border-color:#2f4466}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.ref{color:var(--ref)}
+h2{letter-spacing:.01em}.sec{margin-top:28px}.sec>h2{font-size:20px}
+footer{color:var(--mu);font-size:12.5px;margin-top:24px;max-width:110ch}
+@media(max-width:600px){.cv{height:250px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}.mx th,.mx td{padding:7px 4px}}
+.arq select{font:inherit;color:var(--ink);background:#141b26;border:1px solid var(--ln);border-radius:8px;padding:6px 10px}
+</style>
+<style>.rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.rc .card h3{margin:0 0 2px;font-size:18px}.rc .md{color:var(--mu);font-size:13px}.rc .big{font-weight:800;font-size:34px;margin:10px 0 2px;font-variant-numeric:tabular-nums}.rc .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mu);padding:4px 0;border-bottom:1px solid var(--ln)}.rc .ln b{color:var(--ink);font-weight:600}.bk{display:inline-block;margin-top:12px;color:var(--pe2);font-weight:600;text-decoration:none}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<h1>Indicador chefe: Resultado Operacional por veículo — Novembro/2026</h1>
+<p class="l"><b>Status prioritário.</b> Resultado Operacional do contrato ÷ frota total (operacional + reserva), em R$ mil por veículo. No ano, média mensal. <b>Fretamento (Atvos): 3,67 contra 11,25 orçado. Rodoviário: Ita Rod −3,61 contra 3,48; Ita Rod Ager −17,96 contra −33,61 (orçamento já previa prejuízo).</b></p>
+<div class="arq"><span>Arquivo do mês <b>Resultados Nov26 - RTG Ita Rod Ager Atvos</b></span><span>Página atualizada em: 09/12/2026</span></div>
+<a class="bk" href="../index.html">← Voltar ao acompanhamento completo</a>
+</div></header>
+<main><div class="wrap">
+<div class="rc" id="rc"></div>
+<div class="g">
+<div class="card"><h2>Por veículo: novembro</h2><div class="leg"><span><i style="background:var(--c1)"></i>realizado</span><span><i style="background:var(--c1);opacity:.35"></i>orçado</span><span><i style="background:var(--gr)"></i>2025</span></div><div class="cv"><canvas id="rv1" role="img" aria-label="Resultado operacional por veículo no mês"></canvas></div></div>
+<div class="card"><h2>Por veículo: média mensal do ano</h2><div class="leg"><span><i style="background:var(--c1)"></i>realizado</span><span><i style="background:var(--c1);opacity:.35"></i>orçado</span><span><i style="background:var(--gr)"></i>2025</span></div><div class="cv"><canvas id="rv2" role="img" aria-label="Resultado operacional por veículo, média mensal do ano"></canvas></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>O que explica o desvio de novembro</h2><p class="s">Desvio de cada linha do balancete contra o orçado, em R$ mil. A soma é o desvio do Resultado Operacional do mês.</p>
+<div class="scroll"><table class="nt" id="ex"></table></div></div>
+<footer>Fonte: Resultados Nov26 (balancete por contrato, Controladoria). Resultado por veículo como no balancete: Resultado Operacional ÷ frota total. Média do ano = acumulado ÷ frota média ÷ 11 meses (Atvos calculado a partir do acumulado). Na Ita Rod Ager o orçamento é negativo: melhor que o orçado ainda é prejuízo, e depende do diesel (R$ 8,57/l) e do Operacional (+700) em confirmação. Fretamento e Rodoviário não se comparam entre si.</footer>
+</div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+{
+const D2=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),L=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
+const d2=v=>(v<0?'−':'')+D2.format(Math.abs(v)),sd=v=>(v>0?'+':v<0?'−':'')+D2.format(Math.abs(v)),sn=v=>(v>0?'+':v<0?'−':'')+L.format(Math.abs(v)),n=v=>(v<0?'−':'')+L.format(Math.abs(v));
+const R=[
+{n:'Atvos',md:'Fretamento',mes:[3.67,11.25,5.91],ano:[4.76,8.65,4.56],ro:[320,945,514],fr:[87,84,87],ex:[320,-581,-48,-82,-155,-68,-12]},
+{n:'Ita Rod',md:'Rodoviário',mes:[-3.61,3.48,4.54],ano:[-.21,3.65,2.68],ro:[-299,302,454],fr:[83,87,100],ex:[-29,-229,-105,244,-115,-27,-340]},
+{n:'Ita Rod Ager',md:'Rodoviário',mes:[-17.96,-33.61,-6.54],ano:[5.83,-.10,-7.25],ro:[-467,-739,-59],fr:[26,22,9],ex:[-30,-71,700,-170,-138,-16,-2],nota:'Orçamento já previa prejuízo; em confirmação (diesel e Operacional).'}];
+const tone=(r,o)=>{const p=(r-o)/Math.max(Math.abs(o),1);return p>=0?'ok':p>=-.05?'warn':'bad'};
+const lab={ok:'No orçado ou melhor',warn:'Até 5% pior',bad:'Abaixo do orçado'};
+document.getElementById('rc').innerHTML=R.map(c=>{const t=tone(c.mes[0],c.mes[1]),ta=tone(c.ano[0],c.ano[1]);return `<div class="card"><h3>${c.n}</h3><div class="md">${c.md}</div>
+<div class="big" style="color:var(--${t})">${d2(c.mes[0])}</div><div class="row"><span class="pill p-${t}">${lab[t]}</span><span class="o">orçado ${d2(c.mes[1])} · ${sd(c.mes[0]-c.mes[1])}</span></div>
+<div style="margin-top:10px"><div class="ln"><span>Média do ano</span><span><b>${d2(c.ano[0])}</b> / orç ${d2(c.ano[1])} <span class="pill p-${ta}">${sd(c.ano[0]-c.ano[1])}</span></span></div>
+<div class="ln"><span>Mesmo mês 2025</span><b>${d2(c.mes[2])}</b></div>
+<div class="ln"><span>Resultado Operacional (R$ mil)</span><span><b>${n(c.ro[0])}</b> / orç ${n(c.ro[1])}</span></div>
+<div class="ln"><span>Frota total</span><span><b>${c.fr[0]}</b> / orç ${c.fr[1]}</span></div></div>
+${c.nota?`<p class="s" style="margin-top:8px">${c.nota}</p>`:''}</div>`}).join('');
+const LN=['Receita líquida','Pessoal','Operacional','Manutenção','Abastecimento','Rodagem','Administrativo e comercial'];
+document.getElementById('ex').innerHTML='<thead><tr><th></th>'+R.map(c=>`<th>${c.n}</th>`).join('')+'</tr></thead><tbody>'+LN.map((l,i)=>`<tr><td>${l}</td>${R.map(c=>`<td class="${c.ex[i]>=0?'ok':'bad'}">${sn(c.ex[i])}</td>`).join('')}</tr>`).join('')+`<tr class="t"><td>Desvio do Resultado Operacional</td>${R.map(c=>{const d=c.ro[0]-c.ro[1];return `<td class="${d>=0?'ok':'bad'}">${sn(d)}</td>`}).join('')}</tr></tbody>`;
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+const col=v=>{probe.style.color='var('+v+')';return getComputedStyle(probe).color};
+const go=()=>{if(!window.Chart)return;Chart.defaults.font.family='Inter, system-ui, sans-serif';Chart.defaults.color=col('--mu');Chart.defaults.borderColor=col('--ln');Chart.defaults.maintainAspectRatio=false;
+const ch=(id,p)=>{const A=col('--c1'),G=col('--gr'),fade=c=>c.replace('rgb(','rgba(').replace(')',',0.35)');const ds=[['Realizado',0,A],['Orçado',1,fade(A)],['2025',2,G]];const mx=Math.max(...R.flatMap(c=>c[p].map(Math.abs)))*1.3;
+new Chart(document.getElementById(id),{type:'bar',data:{labels:R.map(c=>c.n),datasets:ds.map(([l,i,c])=>({label:l,data:R.map(r=>r[p][i]),backgroundColor:c,borderRadius:3}))},
+options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>x.dataset.label+': R$ '+d2(x.raw)+' mil por veículo'}}},scales:{x:{min:-mx,max:mx,ticks:{callback:v=>d2(v)},grid:{color:x=>x.tick.value===0?col('--mu'):col('--ln')}},y:{grid:{display:false}}}},
+plugins:[{id:'v',afterDatasetsDraw(c){const g=c.ctx;g.save();g.font='11px Inter, sans-serif';g.textBaseline='middle';c.data.datasets.forEach((d,i)=>c.getDatasetMeta(i).data.forEach((b,j)=>{const v=d.data[j];g.fillStyle=i===0?col('--ink'):col('--mu');g.textAlign=v>=0?'left':'right';g.fillText(d2(v),b.x+(v>=0?4:-4),b.y)}));g.restore()}}]})};
+try{ch('rv1','mes');ch('rv2','ano')}catch(e){console.error(e)}};
+if(window.Chart)go();else window.addEventListener('load',go);
+}
+</script>
+</body></html>
